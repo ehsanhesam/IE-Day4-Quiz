@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day 4 IE Quiz - Modeling and Optimization I</title>
+<style>
+  :root { --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --accent:#2563eb; --good:#15803d; --bad:#b91c1c; --soft:#dbeafe; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background:linear-gradient(135deg,#0f172a,#1e3a8a); color:var(--ink); min-height:100vh; padding:18px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .card { background:var(--card); border-radius:24px; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,.28); margin-top:18px; }
+  h1 { font-size:2rem; margin:0 0 10px; color:#fff; text-align:center; }
+  .subtitle { color:#dbeafe; text-align:center; margin-bottom:14px; }
+  h2 { font-size:1.35rem; line-height:1.3; margin:8px 0 18px; }
+  button { font:inherit; touch-action:manipulation; cursor:pointer; }
+  .start, .next, .restart { border:none; border-radius:999px; background:var(--accent); color:white; padding:14px 20px; width:100%; font-weight:700; margin-top:15px; }
+  .option { width:100%; text-align:left; border:2px solid #e2e8f0; border-radius:18px; background:#f8fafc; padding:14px; margin:8px 0; line-height:1.35; }
+  .option span { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--soft); color:var(--accent); font-weight:800; margin-right:8px; }
+  .option.correct { border-color:var(--good); background:#ecfdf5; }
+  .option.wrong { border-color:var(--bad); background:#fef2f2; }
+  .progress { color:var(--muted); font-weight:700; font-size:.95rem; }
+  .feedback { margin-top:14px; padding:12px; border-radius:16px; display:none; line-height:1.4; }
+  .feedback.good { display:block; background:#dcfce7; color:#14532d; }
+  .feedback.bad { display:block; background:#fee2e2; color:#7f1d1d; }
+  .score { font-size:3rem; text-align:center; font-weight:900; color:var(--accent); }
+  .badge { display:inline-block; background:#dbeafe; color:#1e40af; padding:6px 12px; border-radius:999px; font-weight:700; }
+  .tip { color:var(--muted); font-size:.95rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Day 4: Modeling and Optimization I</h1>
+  <div class="subtitle">Industrial Engineering mini-game quiz</div>
+  <section class="card" id="intro">
+    <span class="badge">Fun challenge</span>
+    <h2>Can you think like an industrial engineer?</h2>
+    <p>Read each scenario, choose the best answer, and learn from the feedback. No calculator needed unless your teacher allows it.</p>
+    <p class="tip">Works best in Safari/Chrome from a GitHub Pages link, not as a downloaded file preview.</p>
+    <button type="button" class="start" id="startBtn">Start the quiz</button>
+  </section>
+  <section class="card question" id="q0" style="display:none">
+          <div class="progress">Question 1 of 12</div>
+          <h2>A bakery can make cakes and cookies. Cakes earn more profit, but the oven has limited hours. What is the best first step in building an optimization model?</h2>
+          <div class="options"><button type="button" class="option" data-q="0" data-letter="A"><span>A</span> Guess the number of cakes first</button><button type="button" class="option" data-q="0" data-letter="B"><span>B</span> Define decision variables for cakes and cookies</button><button type="button" class="option" data-q="0" data-letter="C"><span>C</span> Ask customers which dessert is prettier</button><button type="button" class="option" data-q="0" data-letter="D"><span>D</span> Remove all constraints</button></div>
+          <div class="feedback" id="fb0" aria-live="polite"></div>
+          <button type="button" class="next" id="next0" style="display:none">Next</button>
+        </section><section class="card question" id="q1" style="display:none">
+          <div class="progress">Question 2 of 12</div>
+          <h2>In the glass factory example, why do we need machine capacity constraints?</h2>
+          <div class="options"><button type="button" class="option" data-q="1" data-letter="A"><span>A</span> Because machines cannot work unlimited hours</button><button type="button" class="option" data-q="1" data-letter="B"><span>B</span> Because product prices change every second</button><button type="button" class="option" data-q="1" data-letter="C"><span>C</span> Because customers dislike variables</button><button type="button" class="option" data-q="1" data-letter="D"><span>D</span> Because profit must always be negative</button></div>
+          <div class="feedback" id="fb1" aria-live="polite"></div>
+          <button type="button" class="next" id="next1" style="display:none">Next</button>
+        </section><section class="card question" id="q2" style="display:none">
+          <div class="progress">Question 3 of 12</div>
+          <h2>A feasible region is...</h2>
+          <div class="options"><button type="button" class="option" data-q="2" data-letter="A"><span>A</span> The most expensive solution only</button><button type="button" class="option" data-q="2" data-letter="B"><span>B</span> The set of all solutions that satisfy every constraint</button><button type="button" class="option" data-q="2" data-letter="C"><span>C</span> A random area on a graph</button><button type="button" class="option" data-q="2" data-letter="D"><span>D</span> The same as the objective function</button></div>
+          <div class="feedback" id="fb2" aria-live="polite"></div>
+          <button type="button" class="next" id="next2" style="display:none">Next</button>
+        </section><section class="card question" id="q3" style="display:none">
+          <div class="progress">Question 4 of 12</div>
+          <h2>What does it mean if a linear programming model is infeasible?</h2>
+          <div class="options"><button type="button" class="option" data-q="3" data-letter="A"><span>A</span> The objective is too small</button><button type="button" class="option" data-q="3" data-letter="B"><span>B</span> There are too many decision variables</button><button type="button" class="option" data-q="3" data-letter="C"><span>C</span> No solution satisfies all constraints</button><button type="button" class="option" data-q="3" data-letter="D"><span>D</span> The graph has a corner point</button></div>
+          <div class="feedback" id="fb3" aria-live="polite"></div>
+          <button type="button" class="next" id="next3" style="display:none">Next</button>
+        </section><section class="card question" id="q4" style="display:none">
+          <div class="progress">Question 5 of 12</div>
+          <h2>Why is the graphical method usually limited to two decision variables?</h2>
+          <div class="options"><button type="button" class="option" data-q="4" data-letter="A"><span>A</span> Because it only works with money</button><button type="button" class="option" data-q="4" data-letter="B"><span>B</span> Because we can draw two axes easily, but more variables require higher-dimensional graphs</button><button type="button" class="option" data-q="4" data-letter="C"><span>C</span> Because constraints disappear after two variables</button><button type="button" class="option" data-q="4" data-letter="D"><span>D</span> Because objectives become illegal</button></div>
+          <div class="feedback" id="fb4" aria-live="polite"></div>
+          <button type="button" class="next" id="next4" style="display:none">Next</button>
+        </section><section class="card question" id="q5" style="display:none">
+          <div class="progress">Question 6 of 12</div>
+          <h2>In a scheduling model, if x3 is the number of workers in shift 3, what kind of value should x3 usually be?</h2>
+          <div class="options"><button type="button" class="option" data-q="5" data-letter="A"><span>A</span> Any negative number</button><button type="button" class="option" data-q="5" data-letter="B"><span>B</span> A fraction like 2.7 workers</button><button type="button" class="option" data-q="5" data-letter="C"><span>C</span> An integer such as 0, 1, 2, ...</button><button type="button" class="option" data-q="5" data-letter="D"><span>D</span> Only exactly 100</button></div>
+          <div class="feedback" id="fb5" aria-live="polite"></div>
+          <button type="button" class="next" id="next5" style="display:none">Next</button>
+        </section><section class="card question" id="q6" style="display:none">
+          <div class="progress">Question 7 of 12</div>
+          <h2>In the radiation therapy example, what is the main idea of optimization?</h2>
+          <div class="options"><button type="button" class="option" data-q="6" data-letter="A"><span>A</span> Use as much radiation as possible everywhere</button><button type="button" class="option" data-q="6" data-letter="B"><span>B</span> Balance treatment requirements while minimizing harm to healthy regions</button><button type="button" class="option" data-q="6" data-letter="C"><span>C</span> Ignore all constraints</button><button type="button" class="option" data-q="6" data-letter="D"><span>D</span> Choose sources randomly</button></div>
+          <div class="feedback" id="fb6" aria-live="polite"></div>
+          <button type="button" class="next" id="next6" style="display:none">Next</button>
+        </section><section class="card question" id="q7" style="display:none">
+          <div class="progress">Question 8 of 12</div>
+          <h2>In a logistics network, an arc usually represents...</h2>
+          <div class="options"><button type="button" class="option" data-q="7" data-letter="A"><span>A</span> A shipping route or connection between locations</button><button type="button" class="option" data-q="7" data-letter="B"><span>B</span> A customer emotion</button><button type="button" class="option" data-q="7" data-letter="C"><span>C</span> A product color</button><button type="button" class="option" data-q="7" data-letter="D"><span>D</span> A decision tree probability</button></div>
+          <div class="feedback" id="fb7" aria-live="polite"></div>
+          <button type="button" class="next" id="next7" style="display:none">Next</button>
+        </section><section class="card question" id="q8" style="display:none">
+          <div class="progress">Question 9 of 12</div>
+          <h2>A model is unbounded when...</h2>
+          <div class="options"><button type="button" class="option" data-q="8" data-letter="A"><span>A</span> There is no feasible solution at all</button><button type="button" class="option" data-q="8" data-letter="B"><span>B</span> The objective can improve forever without violating constraints</button><button type="button" class="option" data-q="8" data-letter="C"><span>C</span> Every variable is zero</button><button type="button" class="option" data-q="8" data-letter="D"><span>D</span> The solution is unique</button></div>
+          <div class="feedback" id="fb8" aria-live="polite"></div>
+          <button type="button" class="next" id="next8" style="display:none">Next</button>
+        </section><section class="card question" id="q9" style="display:none">
+          <div class="progress">Question 10 of 12</div>
+          <h2>Which sentence best describes industrial engineering modeling?</h2>
+          <div class="options"><button type="button" class="option" data-q="9" data-letter="A"><span>A</span> Make reality more confusing</button><button type="button" class="option" data-q="9" data-letter="B"><span>B</span> Turn a real problem into decisions, objective, and constraints</button><button type="button" class="option" data-q="9" data-letter="C"><span>C</span> Always choose the biggest number</button><button type="button" class="option" data-q="9" data-letter="D"><span>D</span> Avoid calculations completely</button></div>
+          <div class="feedback" id="fb9" aria-live="polite"></div>
+          <button type="button" class="next" id="next9" style="display:none">Next</button>
+        </section><section class="card question" id="q10" style="display:none">
+          <div class="progress">Question 11 of 12</div>
+          <h2>If a solution satisfies all constraints but has lower profit than another feasible solution, it is...</h2>
+          <div class="options"><button type="button" class="option" data-q="10" data-letter="A"><span>A</span> infeasible</button><button type="button" class="option" data-q="10" data-letter="B"><span>B</span> unbounded</button><button type="button" class="option" data-q="10" data-letter="C"><span>C</span> feasible but not optimal</button><button type="button" class="option" data-q="10" data-letter="D"><span>D</span> not a decision variable</button></div>
+          <div class="feedback" id="fb10" aria-live="polite"></div>
+          <button type="button" class="next" id="next10" style="display:none">Next</button>
+        </section><section class="card question" id="q11" style="display:none">
+          <div class="progress">Question 12 of 12</div>
+          <h2>Which is the best example of an objective function?</h2>
+          <div class="options"><button type="button" class="option" data-q="11" data-letter="A"><span>A</span> x1 cannot be negative</button><button type="button" class="option" data-q="11" data-letter="B"><span>B</span> Machine 1 has 4 hours</button><button type="button" class="option" data-q="11" data-letter="C"><span>C</span> Maximize total profit</button><button type="button" class="option" data-q="11" data-letter="D"><span>D</span> There are two products</button></div>
+          <div class="feedback" id="fb11" aria-live="polite"></div>
+          <button type="button" class="next" id="next11" style="display:none">Next</button>
+        </section>
+  <section class="card" id="result" style="display:none">
+    <span class="badge">Finished</span>
+    <h2>Your score</h2>
+    <div class="score" id="scoreBox">0/12</div>
+    <p id="resultText"></p>
+    <button type="button" class="restart" id="restartBtn">Play again</button>
+  </section>
+</div>
+<script>
+(function() {
+  var answers = {"0": "B", "1": "A", "2": "B", "3": "C", "4": "B", "5": "C", "6": "B", "7": "A", "8": "B", "9": "B", "10": "C", "11": "C"};
+  var explanations = {"0": "Decision variables describe what we can choose. Without them, the model has no controllable decisions.", "1": "Constraints represent limits. Machine hours are limited resources.", "2": "Feasible solutions obey all constraints. The optimal solution is the best feasible one.", "3": "Infeasible means the constraints contradict each other or are impossible to satisfy together.", "4": "Two variables can be drawn on a plane. More variables need algorithms rather than simple graphs.", "5": "Workers are countable, so the variable should be integer.", "6": "Optimization can balance benefit and safety, not only cost and profit.", "7": "Network models use nodes for locations and arcs for movements or connections.", "8": "Unbounded means the model lacks enough limits to stop improvement.", "9": "IE modeling converts messy situations into structured problems that can be analyzed.", "10": "Many solutions can be feasible. Optimal means best among feasible solutions.", "11": "An objective function states what we want to maximize or minimize."};
+  var total = 12;
+  var current = 0;
+  var score = 0;
+  var answered = {};
+  function show(id) { document.getElementById(id).style.display = 'block'; }
+  function hide(id) { document.getElementById(id).style.display = 'none'; }
+  function startQuiz() { hide('intro'); current = 0; score = 0; answered = {}; show('q0'); }
+  function choose(btn) {
+    var q = btn.getAttribute('data-q');
+    var letter = btn.getAttribute('data-letter');
+    if (answered[q]) return;
+    answered[q] = true;
+    var correct = answers[q];
+    var options = document.querySelectorAll('[data-q="' + q + '"]');
+    for (var i=0; i<options.length; i++) {
+      if (options[i].getAttribute('data-letter') === correct) options[i].className += ' correct';
+    }
+    var fb = document.getElementById('fb' + q);
+    if (letter === correct) { score++; fb.className = 'feedback good'; fb.innerHTML = 'Correct! ' + explanations[q]; }
+    else { btn.className += ' wrong'; fb.className = 'feedback bad'; fb.innerHTML = 'Not quite. Correct answer: ' + correct + '. ' + explanations[q]; }
+    show('next' + q);
+  }
+  function nextQuestion() {
+    hide('q' + current);
+    current++;
+    if (current < total) show('q' + current);
+    else finish();
+  }
+  function finish() {
+    document.getElementById('scoreBox').innerHTML = score + '/' + total;
+    var msg = 'Good effort! Industrial engineering is about modeling, testing ideas, and improving decisions.';
+    if (score >= total-2) msg = 'Excellent! You are thinking like an optimizer.';
+    else if (score >= Math.ceil(total/2)) msg = 'Nice work! You understood the main ideas. Review the feedback to improve more.';
+    document.getElementById('resultText').innerHTML = msg;
+    show('result');
+  }
+  function restart() { window.location.reload(); }
+  document.getElementById('startBtn').addEventListener('click', startQuiz, false);
+  document.getElementById('restartBtn').addEventListener('click', restart, false);
+  var opts = document.querySelectorAll('.option');
+  for (var i=0; i<opts.length; i++) opts[i].addEventListener('click', function() { choose(this); }, false);
+  for (var j=0; j<total; j++) document.getElementById('next'+j).addEventListener('click', nextQuestion, false);
+})();
+</script>
+</body>
+</html>
