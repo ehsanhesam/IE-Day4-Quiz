@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>Day 4 IE Quiz - Modeling and Optimization I</title>
 <style>
   :root { --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --accent:#2563eb; --good:#15803d; --bad:#b91c1c; --soft:#dbeafe; }
@@ -123,7 +125,6 @@
 <script>
 (function() {
   var answers = {"0": "B", "1": "A", "2": "B", "3": "C", "4": "B", "5": "C", "6": "B", "7": "A", "8": "B", "9": "B", "10": "C", "11": "C"};
-  var explanations = {"0": "Decision variables describe what we can choose. Without them, the model has no controllable decisions.", "1": "Constraints represent limits. Machine hours are limited resources.", "2": "Feasible solutions obey all constraints. The optimal solution is the best feasible one.", "3": "Infeasible means the constraints contradict each other or are impossible to satisfy together.", "4": "Two variables can be drawn on a plane. More variables need algorithms rather than simple graphs.", "5": "Workers are countable, so the variable should be integer.", "6": "Optimization can balance benefit and safety, not only cost and profit.", "7": "Network models use nodes for locations and arcs for movements or connections.", "8": "Unbounded means the model lacks enough limits to stop improvement.", "9": "IE modeling converts messy situations into structured problems that can be analyzed.", "10": "Many solutions can be feasible. Optimal means best among feasible solutions.", "11": "An objective function states what we want to maximize or minimize."};
   var total = 12;
   var current = 0;
   var score = 0;
@@ -136,16 +137,30 @@
     var letter = btn.getAttribute('data-letter');
     if (answered[q]) return;
     answered[q] = true;
+
     var correct = answers[q];
     var options = document.querySelectorAll('[data-q="' + q + '"]');
+
     for (var i=0; i<options.length; i++) {
-      if (options[i].getAttribute('data-letter') === correct) options[i].className += ' correct';
+      options[i].disabled = true;
     }
+
     var fb = document.getElementById('fb' + q);
-    if (letter === correct) { score++; fb.className = 'feedback good'; fb.innerHTML = 'Correct! ' + explanations[q]; }
-    else { btn.className += ' wrong'; fb.className = 'feedback bad'; fb.innerHTML = 'Not quite. Correct answer: ' + correct + '. ' + explanations[q]; }
+
+    if (letter === correct) {
+      score++;
+      btn.className += ' correct';
+      fb.className = 'feedback good';
+      fb.innerHTML = '✅ Correct!';
+    } else {
+      btn.className += ' wrong';
+      fb.className = 'feedback bad';
+      fb.innerHTML = '❌ Incorrect.';
+    }
+
     show('next' + q);
   }
+
   function nextQuestion() {
     hide('q' + current);
     current++;
@@ -156,7 +171,7 @@
     document.getElementById('scoreBox').innerHTML = score + '/' + total;
     var msg = 'Good effort! Industrial engineering is about modeling, testing ideas, and improving decisions.';
     if (score >= total-2) msg = 'Excellent! You are thinking like an optimizer.';
-    else if (score >= Math.ceil(total/2)) msg = 'Nice work! You understood the main ideas. Review the feedback to improve more.';
+    else if (score >= Math.ceil(total/2)) msg = 'Nice work! You understood many of the main ideas.';
     document.getElementById('resultText').innerHTML = msg;
     show('result');
   }
